@@ -610,5 +610,7 @@
 <script defer src="./js/main.js"></script>
 <script>/* NAV-TOGGLE ONLY — tidak menyentuh logika deteksi */
 (function(){var b=document.querySelector(".nav-toggle"),m=document.getElementById("navMenu");if(!b||!m)return;function set(o){b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Tutup menu navigasi":"Buka menu navigasi");m.classList.toggle("open",o);}b.addEventListener("click",function(){set(!m.classList.contains("open"))});m.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});})();</script>
+<script>/* NAV scroll-compact ONLY */
+(function(){var nav=document.querySelector(".nav");if(!nav)return;var COMPACT_THRESHOLD=12;function syncCompact(){nav.classList.toggle("is-compact",window.scrollY>COMPACT_THRESHOLD);}window.addEventListener("scroll",syncCompact,{passive:true});syncCompact();})();</script>
 </body>
 </html>
