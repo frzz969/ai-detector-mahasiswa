@@ -1,25 +1,44 @@
 # Faraz Detector AI
 
-**AI Detector Mahasiswa — deteksi pola AI untuk teks akademik Bahasa Indonesia & Inggris.**
+Detektor pola tulisan AI untuk teks akademik Bahasa Indonesia dan Inggris. Analisis berjalan di browser, dengan model lokal dan Hybrid API sebagai opsi.
 
-Faraz Detector AI adalah aplikasi pendeteksi pola tulisan berbasis AI yang dirancang untuk membantu mahasiswa meninjau teks akademik. Sistem menggunakan pendekatan **local-first**, dengan opsi **model lokal** dan **Hybrid API**.
+[![Live](https://img.shields.io/badge/live-ai--detector--mahasiswa.vercel.app-0E4A6E?style=flat-square)](https://ai-detector-mahasiswa.vercel.app)
+[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla%2C%20tanpa%20build-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Node](https://img.shields.io/badge/test-Node%2020-5FA04E?logo=nodedotjs&logoColor=white)](https://github.com/frzz969/ai-detector-mahasiswa/actions/workflows/ci.yml)
+[![Vercel](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white)](https://ai-detector-mahasiswa.vercel.app)
 
-> **Catatan:** Hasil deteksi merupakan **indikasi pola**, bukan bukti pasti bahwa sebuah teks ditulis oleh AI dan bukan persentase probabilitas kepengarangan.
+## Overview
 
-## ✨ Fitur
+Faraz Detector AI membantu mahasiswa meninjau teks akademik: menandai bagian yang perlu diperiksa, menampilkan evidence di balik skor, lalu menawarkan humanize dan ringkasan. Aplikasi berjalan tanpa build step dan bisa dipakai langsung dari browser.
 
-* 🔍 **Detect** — analisis pola tulisan AI
-* 🧠 **Local Analysis** — analisis langsung di browser
-* 🤖 **Model Lokal** — model tambahan secara opsional
-* 🌐 **Hybrid API** — analisis melalui backend secara opsional
-* ✍️ **Humanizer** — membantu membuat tulisan lebih natural tanpa mengubah maksud
-* 📝 **Summarize** — membuat ringkasan dari teks
-* 💡 **Explain** — menampilkan alasan dan evidence dari hasil deteksi
-* 📄 **Upload** — TXT, MD, PDF, dan DOCX
-* 📋 **Copy & Export** — salin atau ekspor hasil analisis
-* 📱 **Responsive** — mendukung desktop dan mobile
+> Hasil deteksi adalah **indikasi pola**, bukan bukti bahwa sebuah teks ditulis AI, dan bukan persentase probabilitas kepengarangan.
 
-## 🔄 Alur Sistem
+> **Detect patterns. Review the evidence. Keep the final judgment human.**
+
+## Fitur
+
+- Detect: skor, kategori, dan evidence untuk tiap bagian teks.
+- Local analysis: analisis berjalan langsung di browser.
+- Model lokal opsional sebagai sinyal tambahan.
+- Hybrid API opsional melalui backend.
+- Humanizer: parafrasa tanpa mengubah fakta, angka, dan sitasi.
+- Summarize: ringkasan dari teks yang dianalisis.
+- Explain: alasan dan evidence di balik hasil deteksi.
+- Upload: TXT, MD, PDF, dan DOCX.
+- Copy dan export hasil analisis.
+- Layout responsif untuk desktop dan mobile.
+
+## Privasi
+
+### Local mode
+
+Analisis berjalan di browser tanpa mengirim teks ke server.
+
+### Hybrid mode
+
+Jika Hybrid API dipakai, teks dikirim ke backend untuk diproses. Mode ini berbeda dari Local mode, jadi jangan masukkan data sensitif atau dokumen pribadi ke mode Hybrid bila tidak diperlukan.
+
+## Cara kerja
 
 ```text
 Input Teks
@@ -41,51 +60,65 @@ Validasi Hasil
 Tampilkan Score & Evidence
 ```
 
-## 🔍 Detection
+Detector membaca karakteristik teks seperti struktur kalimat, pola repetitif, variasi panjang kalimat, distribusi kata, pola transisi, dan konsistensi gaya.
 
-Sistem menganalisis beberapa karakteristik teks, seperti:
+Score adalah indikator pola tulisan, bukan probabilitas bahwa teks dibuat AI. Pakai hasilnya sebagai bahan evaluasi bersama konteks tulisan, sumber referensi, dan pemeriksaan manusia.
 
-* Struktur kalimat
-* Pola repetitif
-* Variasi panjang kalimat
-* Distribusi kata
-* Pola transisi
-* Konsistensi gaya
-* Sinyal statistik lainnya
+## Tech Stack
 
-Hasil ditampilkan dalam bentuk **score, kategori, dan evidence** agar pengguna dapat meninjau alasan di balik hasil analisis.
+| Area        | Teknologi                                                          |
+|-------------|--------------------------------------------------------------------|
+| Frontend    | HTML, CSS, JavaScript vanilla tanpa framework dan tanpa build step |
+| Deteksi     | `js/detector.js` dan heuristik di `js/core.js`                     |
+| Model lokal | `@xenova/transformers` 2.17.2 dari CDN, opsional                   |
+| Hybrid API  | Vercel Functions di `api/` (Gemini primer, fallback Groq)          |
+| PDF/DOCX    | pdf.js 3.11 dan mammoth 1.6 dari CDN                               |
+| Test        | Node 20 dan GitHub Actions                                         |
+| Deploy      | Vercel, dengan mirror GitHub Pages                                 |
 
-## 🔒 Privacy
+## Struktur Repository
 
-### Local Mode
-
-Analisis berjalan di browser tanpa mengirim teks ke server.
-
-### Hybrid Mode
-
-Jika Hybrid API digunakan, teks dapat dikirim ke backend untuk diproses. Mode ini harus dipahami berbeda dari Local Mode.
-
-Jangan memasukkan data sensitif atau dokumen pribadi ke mode Hybrid jika tidak diperlukan.
-
-## 📊 Interpretasi Score
-
-Score digunakan sebagai **indikator pola tulisan**, bukan probabilitas bahwa teks dibuat oleh AI.
-
-Hasil sebaiknya digunakan sebagai bahan evaluasi bersama konteks tulisan, sumber referensi, dan pemeriksaan manusia.
-
-## 🧪 Evaluation
-
-Pengujian dilakukan menggunakan dataset dan test harness yang tersedia di repository.
-
-```bash
-node tests/faraztest.js
+```text
+ai-detector-mahasiswa/
+├── api/              # Vercel Functions untuk Hybrid API
+├── dataset/          # Dataset pengujian
+├── docs/             # PRD dan arsitektur
+├── eval/             # Dataset, baseline, dan skrip evaluasi
+├── img/              # Asset gambar dan maskot
+├── js/               # Source JavaScript (core, detector, humanizer, ai/)
+├── referensi/        # Aturan detector dan humanizer
+├── tests/            # Test harness dan regression suite
+├── tools/            # Helper audit dan benchmark
+├── index.html        # Main interface
+├── style.css         # Desktop styles
+├── mobile.css        # Mobile styles
+├── .env.example      # Environment example
+└── README.md
 ```
 
-Hasil evaluasi dapat berubah mengikuti dataset, rule, dan versi detector yang digunakan.
+Modul utama:
 
-## 🛠️ Menjalankan Secara Lokal
+| Komponen          | Fungsi                        |
+|-------------------|-------------------------------|
+| `index.html`      | Struktur aplikasi             |
+| `style.css`       | Styling utama                 |
+| `mobile.css`      | Responsive layout             |
+| `js/main.js`      | Entry point & UI              |
+| `js/core.js`      | Core processing               |
+| `js/detector.js`  | Detection logic               |
+| `js/humanizer.js` | Humanisasi teks               |
+| `js/referensi.js` | Reference analysis            |
+| `js/ai/`          | Client Hybrid API dan combine |
+| `api/`            | Hybrid API                    |
+| `tests/`          | Regression & evaluation       |
 
-Clone repository:
+## Requirements
+
+- Browser modern dengan JavaScript aktif.
+- Node.js 20 atau lebih baru, hanya untuk menjalankan test.
+- Opsional: `GEMINI_API_KEY` dan `GROQ_API_KEY` untuk Hybrid API.
+
+## Installation
 
 ```bash
 git clone https://github.com/frzz969/ai-detector-mahasiswa.git
@@ -104,89 +137,63 @@ atau:
 python -m http.server 8000
 ```
 
-Kemudian buka alamat localhost yang diberikan oleh server.
+Buka alamat localhost yang diberikan oleh server. Tidak ada langkah build.
 
-## 📁 Struktur Repository
+Untuk Hybrid API, isi key di `.env` (lihat `.env.example`) atau di Vercel Dashboard. Jangan commit file `.env` berisi key asli.
 
-```text
-ai-detector-mahasiswa/
-├── api/              # Hybrid API
-├── dataset/          # Dataset pengujian
-├── docs/             # Dokumentasi
-├── img/              # Asset gambar
-├── js/               # Source JavaScript
-├── referensi/        # Referensi detector
-├── tests/            # Test harness
-├── index.html        # Main interface
-├── style.css         # Desktop styles
-├── mobile.css        # Mobile styles
-├── .env.example      # Environment example
-└── README.md
+## Usage
+
+Tempel atau unggah teks, jalankan deteksi, lalu tinjau score dan evidence per bagian. Dari panel hasil, teks bisa di-humanize, diringkas, dan diekspor.
+
+Menjalankan test:
+
+```bash
+node tests/faraztest.js
 ```
 
-## 🧩 Arsitektur
+## Status
 
-| Komponen          | Fungsi                  |
-| ----------------- | ----------------------- |
-| `index.html`      | Struktur aplikasi       |
-| `style.css`       | Styling utama           |
-| `mobile.css`      | Responsive layout       |
-| `js/main.js`      | Entry point & UI        |
-| `js/core.js`      | Core processing         |
-| `js/detector.js`  | Detection logic         |
-| `js/referensi.js` | Reference analysis      |
-| `api/`            | Hybrid API              |
-| `tests/`          | Regression & evaluation |
-
-## 🚧 Status
-
-| Komponen       | Status         |
-| -------------- | -------------- |
-| Frontend       | ✅ Active       |
-| Local Detector | ✅ Active       |
-| Humanizer      | ✅ Active       |
-| Summarize      | ✅ Active       |
-| Explain        | ✅ Active       |
-| Export         | ✅ Active       |
-| Upload         | ✅ Active       |
-| GitHub Pages   | ✅ Active       |
+| Komponen       | Status        |
+|----------------|---------------|
+| Frontend       | ✅ Active      |
+| Local Detector | ✅ Active      |
+| Humanizer      | ✅ Active      |
+| Summarize      | ✅ Active      |
+| Explain        | ✅ Active      |
+| Export         | ✅ Active      |
+| Upload         | ✅ Active      |
+| GitHub Pages   | ✅ Active      |
 | Local Model    | 🟡 Optional    |
 | Hybrid API     | 🟡 Development |
 
-## 🗺️ Roadmap
+## Roadmap
 
-* [ ] Penyempurnaan dataset
-* [ ] Peningkatan regression test
-* [ ] Penyempurnaan model lokal
-* [ ] Implementasi Hybrid API production
-* [ ] Peningkatan akurasi pada teks akademik
-* [ ] Penyempurnaan evidence dan explainability
+- [ ] Penyempurnaan dataset
+- [ ] Peningkatan regression test
+- [ ] Penyempurnaan model lokal
+- [ ] Implementasi Hybrid API production
+- [ ] Peningkatan akurasi pada teks akademik
+- [ ] Penyempurnaan evidence dan explainability
 
-## 📚 Dokumentasi
+## Limitasi
 
-Dokumentasi pengembangan tersedia di:
+AI detector tidak dapat menentukan secara mutlak siapa yang menulis sebuah teks. Hasil dapat dipengaruhi oleh gaya penulisan pengguna, bahasa dan struktur teks, panjang teks, proses editing, jenis dokumen, dan karakteristik dataset.
 
-```text
-docs/
-referensi/
-AGENTS.md
-```
+Karena itu, hasil detector sebaiknya dipakai sebagai alat bantu review, bukan sebagai satu-satunya dasar penilaian akademik.
 
-## ⚠️ Limitasi
+## Dokumentasi
 
-AI detector tidak dapat menentukan secara mutlak siapa yang menulis sebuah teks.
+- [`docs/PRD.md`](docs/PRD.md): kebutuhan produk.
+- [`docs/architecture.md`](docs/architecture.md): arsitektur aplikasi.
+- [`dataset/README.md`](dataset/README.md): struktur dataset.
+- [`eval/README.md`](eval/README.md): cara menjalankan evaluasi.
+- [`tools/README.md`](tools/README.md): helper audit dan benchmark.
+- [`AGENTS.md`](AGENTS.md): aturan kerja untuk kontributor dan coding agent.
+- `referensi/`: aturan detector, humanizer, dan catatan referensi.
 
-Hasil dapat dipengaruhi oleh:
+## Author
 
-* Gaya penulisan pengguna
-* Bahasa dan struktur teks
-* Panjang teks
-* Proses editing
-* Jenis dokumen
-* Karakteristik dataset
+**Faras Fadhil Firdaus**
 
-Karena itu, hasil detector sebaiknya digunakan sebagai **alat bantu review**, bukan sebagai satu-satunya dasar penilaian akademik.
-
-## 📌 Prinsip Proyek
-
-> **Detect patterns. Review the evidence. Keep the final judgment human.**
+- GitHub: [@frzz969](https://github.com/frzz969)
+- Portfolio: [frzz969.github.io/portofolio-faraz](https://frzz969.github.io/portofolio-faraz/)
